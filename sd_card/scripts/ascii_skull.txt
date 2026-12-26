@@ -9,5 +9,5 @@ STRING  |   /\   |
 ENTER
 STRING   \ |||| /
 ENTER
-STRING    \____/   KISS by matrixboy
+STRING    \____/   KISS by matrixxboy
 ENTER

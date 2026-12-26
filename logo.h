@@ -5,7 +5,7 @@
 #include <Adafruit_GFX.h>
 #include "config.h"
 
-// Creepy 20x18 pixel-art skull bitmask for matrixboy boot flag
+// Creepy 20x18 pixel-art skull bitmask for matrixxboy boot flag
 // (cracked brow, slanted menacing sockets, gaunt cheeks, wide jagged grin)
 static const uint16_t SKULL_W = 20;
 static const uint16_t SKULL_H = 18;
@@ -30,7 +30,7 @@ static const uint32_t SKULL_ROWS[SKULL_H] PROGMEM = {
   0b00000011111110000000  // 17: jaw base
 };
 
-// Draws a waving dark-violet pixel-art flag with the creepy matrixboy skull
+// Draws a waving dark-violet pixel-art flag with the creepy matrixxboy skull
 inline void drawWavingSkullFlag(Adafruit_GFX& tft, int16_t baseX, int16_t baseY, float phase) {
   const int16_t flagCols = 42;  // 42 * 3 = 126px wide
   const int16_t flagRows = 26;  // 26 * 3 = 78px tall

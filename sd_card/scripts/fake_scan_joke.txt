@@ -11,5 +11,5 @@ DELAY 600
 STRING [##########] 100% - Status: TAKE A BREAK!
 ENTER
 DELAY 300
-STRING -- matrixboy v1.0.0
+STRING -- matrixxboy v1.0.0
 ENTER

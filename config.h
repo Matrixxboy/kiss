@@ -7,7 +7,7 @@
 // Firmware Metadata
 // =============================================================================
 #define FW_NAME     "KISS"
-#define FW_AUTHOR   "matrixboy"
+#define FW_AUTHOR   "matrixxboy"
 #define FW_VERSION  "1.0.0"
 
 // =============================================================================
@@ -70,7 +70,7 @@
 #define LOG_FILE_PATH        "/logs/history.log"
 
 // =============================================================================
-// Color Palette (RGB565 - matrixboy Dark Purple Theme)
+// Color Palette (RGB565 - matrixxboy Dark Purple Theme)
 // =============================================================================
 #define CLR_BG            0x0822  // Deep obsidian violet
 #define CLR_SURFACE       0x1865  // Dark plum card background

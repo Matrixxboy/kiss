@@ -11,5 +11,5 @@ DELAY 300
 STRING Never gonna let you down!
 ENTER
 DELAY 400
-STRING -- You just got KISS'd by matrixboy :)
+STRING -- You just got KISS'd by matrixxboy :)
 ENTER

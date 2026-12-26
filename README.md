@@ -4,7 +4,7 @@
 
 # KISS — Touchscreen BLE HID Command Controller
 
-**made by matrixboy • v1.0.0**
+**made by matrixxboy • v1.0.0**
 
 A standalone, portable 240×320 purple-themed touchscreen controller powered by an **ESP-WROOM-32**.  
 Store, browse, edit, validate, and execute approved BLE HID keyboard macros and scripts directly from a microSD card—no computer or mobile app required for daily operation.
@@ -14,6 +14,7 @@ Store, browse, edit, validate, and execute approved BLE HID keyboard macros and 
 ---
 
 ## Table of Contents
+
 1. [Features](#1-features)
 2. [Hardware Requirements & Pinout](#2-hardware-requirements--pinout)
 3. [Project Architecture](#3-project-architecture)
@@ -31,7 +32,7 @@ Store, browse, edit, validate, and execute approved BLE HID keyboard macros and 
 
 ## 1. Features
 
-- **Purple Theme + Waving Skull Flag Boot Screen**: Animated 20×18 pixel-art skull flag with glowing crimson/magenta eyes, tattered dark-violet edge, live progress bar, and **`KISS — made by matrixboy v1.0.0`** branding.
+- **Purple Theme + Waving Skull Flag Boot Screen**: Animated 20×18 pixel-art skull flag with glowing crimson/magenta eyes, tattered dark-violet edge, live progress bar, and **`KISS — made by matrixxboy v1.0.0`** branding.
 - **5-Tab 240×320 Touchscreen UI**: **`Home`**, **`Cmds`**, **`Scr`**, **`Files`**, and **`Set`** (plus dedicated **Bluetooth Status**, **Command Detail**, **Script Editor**, **Confirmation**, **Execution Progress**, and **Info 3/3** screens).
 - **Compact Single-Screen Script Editor**: Browse nested folders and **`.txt`**, **`.scr`**, **`.md`**, and **`.json`** files inside `/scripts/`. Explicit **`Edit`**, **`RUN` / `LOAD`**, and **`Del`** buttons on each row. Displays **12 compact lines at once** with a **zero-flicker blinking cursor**, tap-to-place cursor, `<` / `>` / `UP` / `DN` navigation, full-screen touch keyboard editing, `+Ln`, `Del`, and `Save`.
 - **Flash-Stored Touch Calibration**: 4-point auto-axis calibration is saved in **ESP32 internal flash (NVS)** so touch stays accurate across reboots and SD card swaps.
@@ -45,6 +46,7 @@ Store, browse, edit, validate, and execute approved BLE HID keyboard macros and 
 ## 2. Hardware Requirements & Pinout
 
 ### Parts Needed
+
 - **ESP-WROOM-32** DevKit (classic ESP32 with full BLE support)
 - **2.8" SPI TFT Display (`TPM408-2.8` / `ILI9341` 240×320)** with:
   - **XPT2046** resistive touch controller
@@ -56,23 +58,25 @@ Store, browse, edit, validate, and execute approved BLE HID keyboard macros and 
 
 TFT, Touch, and the TFT's **built-in SD card slot** share the same VSPI bus with separate Chip Select (`CS`) pins:
 
-| Display Module Pin | ESP-WROOM-32 Label / GPIO | Purpose | Notes |
-| --- | --- | --- | --- |
-| `VCC` | **`VIN` (5V)** *(if board has `U1` / `AMS1117-3.3`)* | Power | Use `3.3V` only if board has **no** onboard regulator |
-| `GND` | **`GND`** | Ground | Common ground |
-| `SDI (MOSI)` | **`D23` (`GPIO 23`)** | Shared SPI MOSI | Share with `T_DIN` & `SD_MOSI` |
-| `SDO (MISO)` | **`D19` (`GPIO 19`)** | Shared SPI MISO | Share with `T_DO` & `SD_MISO` |
-| `SCK` | **`D18` (`GPIO 18`)** | Shared SPI Clock | Share with `T_CLK` & `SD_SCK` |
-| `CS` (TFT) | **`D5` (`GPIO 5`)** | TFT Chip Select | Dedicated |
-| `DC` / `RS` | **`RX2` (`GPIO 16`)** | TFT Data/Command | Avoids `GPIO 2` strapping/LED pin |
-| `RESET` | **`D4` (`GPIO 4`)** | TFT Reset | Dedicated |
-| `LED` / `BL` | **`D32` (`GPIO 32`)** | Backlight PWM | Can also wire straight to `3.3V` |
-| `T_CS` | **`D21` (`GPIO 21`)** | Touch Chip Select | Dedicated |
-| `T_IRQ` | **`D22` (`GPIO 22`)** | Touch Interrupt | Optional (SPI polling mode enabled) |
-| `SD_CS` | **`TX2` (`GPIO 17`)** | SD Card Chip Select | Dedicated non-strapping GPIO |
+| Display Module Pin | ESP-WROOM-32 Label / GPIO                            | Purpose             | Notes                                                 |
+| ------------------ | ---------------------------------------------------- | ------------------- | ----------------------------------------------------- |
+| `VCC`              | **`VIN` (5V)** _(if board has `U1` / `AMS1117-3.3`)_ | Power               | Use `3.3V` only if board has **no** onboard regulator |
+| `GND`              | **`GND`**                                            | Ground              | Common ground                                         |
+| `SDI (MOSI)`       | **`D23` (`GPIO 23`)**                                | Shared SPI MOSI     | Share with `T_DIN` & `SD_MOSI`                        |
+| `SDO (MISO)`       | **`D19` (`GPIO 19`)**                                | Shared SPI MISO     | Share with `T_DO` & `SD_MISO`                         |
+| `SCK`              | **`D18` (`GPIO 18`)**                                | Shared SPI Clock    | Share with `T_CLK` & `SD_SCK`                         |
+| `CS` (TFT)         | **`D5` (`GPIO 5`)**                                  | TFT Chip Select     | Dedicated                                             |
+| `DC` / `RS`        | **`RX2` (`GPIO 16`)**                                | TFT Data/Command    | Avoids `GPIO 2` strapping/LED pin                     |
+| `RESET`            | **`D4` (`GPIO 4`)**                                  | TFT Reset           | Dedicated                                             |
+| `LED` / `BL`       | **`D32` (`GPIO 32`)**                                | Backlight PWM       | Can also wire straight to `3.3V`                      |
+| `T_CS`             | **`D21` (`GPIO 21`)**                                | Touch Chip Select   | Dedicated                                             |
+| `T_IRQ`            | **`D22` (`GPIO 22`)**                                | Touch Interrupt     | Optional (SPI polling mode enabled)                   |
+| `SD_CS`            | **`TX2` (`GPIO 17`)**                                | SD Card Chip Select | Dedicated non-strapping GPIO                          |
 
 ### Built-In TFT SD Slot Wiring (No Separate Module)
+
 On the **TPM408-2.8**, the 4 SD header pins are **separate** from the main TFT pins (power is already supplied internally from TFT `VCC`/`GND`):
+
 - `SD_CS` → **`TX2` (`GPIO 17`)**
 - `SD_MOSI` → **`D23` (`GPIO 23`)**
 - `SD_MISO` → **`D19` (`GPIO 19`)**
@@ -84,26 +88,27 @@ On the **TPM408-2.8**, the 4 SD header pins are **separate** from the main TFT p
 
 ## 3. Project Architecture
 
-| File | Responsibility |
-| --- | --- |
-| `HID.ino` | Main sketch entry point; boots loading screen, initializes all modules, runs non-blocking `loop()` |
-| `config.h` | Branding (`KISS`, `matrixboy`, `v1.0.0`), pinout, purple RGB565 palette, limits, shared types |
-| `logo.h` | `PROGMEM` 20×18 creepy pixel-art skull bitmask and animated waving flag renderer |
-| `display_manager.h/.cpp` | 240×320 UI, boot screen, navigation, compact script editor w/ blinking cursor, keyboard, modals |
-| `touch_manager.h/.cpp` | XPT2046 SPI polling, 5-sample averaging, debouncing, swipe detection, raw diagnostics |
-| `ble_manager.h/.cpp` | `BleKeyboard` wrapper, Windows-compatible Just Works bonding, `clearBonds()`, key mapping |
-| `sd_manager.h/.cpp` | SD mounting w/ idle clock reset, retry, path validation, folder/file CRUD, MISO release |
-| `command_manager.h/.cpp` | JSON profile & `.txt`/`.scr` script loader (with DuckyScript-style aliases), validator, non-blocking runner |
-| `settings_manager.h/.cpp` | SD settings (`/config/settings.json`) + **ESP32 NVS flash touch calibration** (`hid_cal`) |
-| `SAFETY.md` | Full reference of all 12 safety guardrails, blocked patterns, and validation logic |
-| `LICENSE` | MIT License (`matrixboy`, 2026) |
-| `assets/kiss-logo.svg` | Pixel-accurate SVG render of the boot skull flag logo |
+| File                      | Responsibility                                                                                              |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `HID.ino`                 | Main sketch entry point; boots loading screen, initializes all modules, runs non-blocking `loop()`          |
+| `config.h`                | Branding (`KISS`, `matrixxboy`, `v1.0.0`), pinout, purple RGB565 palette, limits, shared types              |
+| `logo.h`                  | `PROGMEM` 20×18 creepy pixel-art skull bitmask and animated waving flag renderer                            |
+| `display_manager.h/.cpp`  | 240×320 UI, boot screen, navigation, compact script editor w/ blinking cursor, keyboard, modals             |
+| `touch_manager.h/.cpp`    | XPT2046 SPI polling, 5-sample averaging, debouncing, swipe detection, raw diagnostics                       |
+| `ble_manager.h/.cpp`      | `BleKeyboard` wrapper, Windows-compatible Just Works bonding, `clearBonds()`, key mapping                   |
+| `sd_manager.h/.cpp`       | SD mounting w/ idle clock reset, retry, path validation, folder/file CRUD, MISO release                     |
+| `command_manager.h/.cpp`  | JSON profile & `.txt`/`.scr` script loader (with DuckyScript-style aliases), validator, non-blocking runner |
+| `settings_manager.h/.cpp` | SD settings (`/config/settings.json`) + **ESP32 NVS flash touch calibration** (`hid_cal`)                   |
+| `SAFETY.md`               | Full reference of all 12 safety guardrails, blocked patterns, and validation logic                          |
+| `LICENSE`                 | MIT License (`matrixxboy`, 2026)                                                                            |
+| `assets/kiss-logo.svg`    | Pixel-accurate SVG render of the boot skull flag logo                                                       |
 
 ---
 
 ## 4. Arduino IDE Setup & Flashing
 
 ### 1. Install ESP32 Core **`2.0.17`** (Important!)
+
 > **Do NOT use ESP32 Core `4.0.0`!** Core `4.0.0` replaced `BLEDevice.h` / `BLEHIDDevice.h`, which breaks `ESP32_BLE_Keyboard`.
 
 1. Open **File → Preferences → Additional Boards Manager URLs** and add:
@@ -113,15 +118,18 @@ On the **TPM408-2.8**, the 4 SD header pins are **separate** from the main TFT p
 2. Open **Tools → Board → Boards Manager...**, search **`esp32`**, select **`esp32` by Espressif Systems**, choose version **`2.0.17`**, and click **Install**.
 
 ### 2. Configure Board Settings for ESP-WROOM-32
+
 - **Board:** `ESP32 Dev Module`
 - **Partition Scheme:** `Huge APP (3MB No OTA/1MB SPIFFS)`
 - **Flash Frequency:** `80MHz`
-- **Upload Speed:** `921600` *(drop to `115200` if upload fails)*
+- **Upload Speed:** `921600` _(drop to `115200` if upload fails)_
 - **Port:** Select your ESP32 COM port
 - **Serial Monitor:** `115200` baud
 
 ### 3. Install Required Libraries
+
 Via **Sketch → Include Library → Manage Libraries**:
+
 1. **Adafruit GFX Library**
 2. **Adafruit ILI9341**
 3. **XPT2046_Touchscreen** (by Paul Stoffregen)
@@ -131,6 +139,7 @@ Via **Sketch → Include Library → Manage Libraries**:
 Built-in ESP32 libraries (`SD`, `SPI`, `Preferences`, `BLE`) are included with the core.
 
 ### 4. Sketch Folder Name
+
 Ensure the folder name matches the main `.ino` file (`HID/HID.ino`), then click **Upload**.
 
 ---
@@ -166,10 +175,12 @@ exit
 ```
 
 #### Verify It Worked
+
 - Run `list disk` inside `diskpart` — there must be **no `*`** in the `Gpt` column next to your SD card.
 - In File Explorer, right-click the card → **Properties** → File system must show **`FAT32`**.
 
 ### Method B: Linux / macOS (Optional)
+
 - **Linux** (replace `/dev/sdX` carefully):
   ```bash
   sudo parted /dev/sdX --script mklabel msdos mkpart primary fat32 1MiB 100%
@@ -181,6 +192,7 @@ exit
   ```
 
 ### Copy Files to SD Card Root
+
 Copy the **contents** of `sd_card/` directly to the **root** of the card (do **not** nest inside an `sd_card/` folder):
 
 ```text
@@ -208,34 +220,37 @@ Copy the **contents** of `sd_card/` directly to the **root** of the card (do **n
 ## 6. First Boot, Touch Calibration & BLE Pairing
 
 ### Touch Calibration (Saved to ESP32 Flash)
-1. Go to **Set → Next > (Page 2/3) → Calibrate Touchscreen** *(or send **`c`** in Serial Monitor at `115200` baud)*.
+
+1. Go to **Set → Next > (Page 2/3) → Calibrate Touchscreen** _(or send **`c`** in Serial Monitor at `115200` baud)_.
 2. Tap all 4 corner crosshairs accurately (top-left, top-right, bottom-right, bottom-left).
 3. Calibration auto-detects swapped/inverted axes, extrapolates the 24 px margin to true edges, and saves directly to **ESP32 NVS flash** (`hid_cal`).
 
 ### Pairing with Windows 10/11, Android, or iOS
+
 1. On boot, the top-right status pill displays **`PAIRING`** (amber).
-2. If switching between devices (e.g. phone → laptop), tap the **`BLE`** pill and tap **`Clear Bonds`** *(or send **`b`** in Serial Monitor)*.
-3. On your phone/laptop Bluetooth settings, **Forget/Remove** any old `KISS` / `matrixboy` / `ESP32-HID-Ctrl` / `Logi` entry.
-4. *(On Windows if it still loops: `Win+X` → **Device Manager** → **View → Show hidden devices** → Uninstall any faded old entries under Bluetooth/HID, then toggle Bluetooth OFF/ON.)*
+2. If switching between devices (e.g. phone → laptop), tap the **`BLE`** pill and tap **`Clear Bonds`** _(or send **`b`** in Serial Monitor)_.
+3. On your phone/laptop Bluetooth settings, **Forget/Remove** any old `KISS` / `matrixxboy` / `ESP32-HID-Ctrl` / `Logi` entry.
+4. _(On Windows if it still loops: `Win+X` → **Device Manager** → **View → Show hidden devices** → Uninstall any faded old entries under Bluetooth/HID, then toggle Bluetooth OFF/ON.)_
 5. Pair **`KISS`** fresh — the pill turns green (**`BLE ON`**).
 
 ---
 
 ## 7. Touchscreen User Guide
 
-| Tab | Features |
-| --- | --- |
-| **`Home`** | BLE status hero card (tap for BT Status), SD status card, command count, selected command card with quick **`RUN`** button, active profile path |
-| **`Cmds`** | Category filter chip, **`+ New`** command wizard, swipe/paging, tap command to edit name/text, toggle enable/disable, cycle category, delete, or run |
-| **`Scr`** | Nested folder browser for `/scripts/` supporting **`.txt`, `.scr`, `.md`, `.json`**. Buttons: **`Up`**, **`+ New`**, **`Refresh`**, **`Root`**. Each file row has explicit **`Edit`**, **`RUN`/`LOAD`**, and **`Del`** buttons. Opens a **single-screen 12-line compact editor** with blinking cursor (`<`, `>`, `UP`, `DN`, tap-to-place cursor, `Edit`, `+Ln`, `Del`, `Save`, `RUN`/`LOAD`) |
-| **`Files`** | Browse SD card folders, switch active `.json` profile, create new profiles, delete unused files, **`Retry Mount SD`** |
-| **`Set`** | **Pg 1/3:** Typing Delay, Step Timeout, Cmd Timeout, Brightness, Execution Log • **Pg 2/3:** Device Name (`Edit`), Screen Sleep, Calibrate Touchscreen, Save • **Info 3/3:** `KISS`, `v1.0.0`, `made by matrixboy`, Board, Display, Touch, Storage, BLE Name, Profile, Free Heap, Uptime |
+| Tab         | Features                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Home`**  | BLE status hero card (tap for BT Status), SD status card, command count, selected command card with quick **`RUN`** button, active profile path                                                                                                                                                                                                                                               |
+| **`Cmds`**  | Category filter chip, **`+ New`** command wizard, swipe/paging, tap command to edit name/text, toggle enable/disable, cycle category, delete, or run                                                                                                                                                                                                                                          |
+| **`Scr`**   | Nested folder browser for `/scripts/` supporting **`.txt`, `.scr`, `.md`, `.json`**. Buttons: **`Up`**, **`+ New`**, **`Refresh`**, **`Root`**. Each file row has explicit **`Edit`**, **`RUN`/`LOAD`**, and **`Del`** buttons. Opens a **single-screen 12-line compact editor** with blinking cursor (`<`, `>`, `UP`, `DN`, tap-to-place cursor, `Edit`, `+Ln`, `Del`, `Save`, `RUN`/`LOAD`) |
+| **`Files`** | Browse SD card folders, switch active `.json` profile, create new profiles, delete unused files, **`Retry Mount SD`**                                                                                                                                                                                                                                                                         |
+| **`Set`**   | **Pg 1/3:** Typing Delay, Step Timeout, Cmd Timeout, Brightness, Execution Log • **Pg 2/3:** Device Name (`Edit`), Screen Sleep, Calibrate Touchscreen, Save • **Info 3/3:** `KISS`, `v1.0.0`, `made by matrixxboy`, Board, Display, Touch, Storage, BLE Name, Profile, Free Heap, Uptime                                                                                                     |
 
 ---
 
 ## 8. Custom Profiles (JSON) & Script Directives
 
 ### JSON Profile Example (`/profiles/*.json`)
+
 ```json
 {
   "profileName": "My Macros",
@@ -258,6 +273,7 @@ Copy the **contents** of `sd_card/` directly to the **root** of the card (do **n
 ```
 
 ### Supported `.txt` / `.scr` Script Directives
+
 ```text
 # Comment line (also supports // and REM)
 STRING Hello world!        # Types text (alias: TYPE)
@@ -276,12 +292,12 @@ Windows UTF-8 BOM and `\r\n` CRLF endings are handled automatically.
 
 ## 9. Serial Monitor Shortcuts (`115200` baud)
 
-| Key | Action |
-| --- | --- |
-| **`c`** | Launch 4-point touchscreen calibration wizard immediately |
+| Key     | Action                                                              |
+| ------- | ------------------------------------------------------------------- |
+| **`c`** | Launch 4-point touchscreen calibration wizard immediately           |
 | **`t`** | Print raw XPT2046 touch diagnostic (`touched`, `rawX`, `rawY`, `z`) |
-| **`s`** | Retry mounting the SD card and reload settings/profiles |
-| **`b`** | Clear all stored BLE bonding keys and restart advertising |
+| **`s`** | Retry mounting the SD card and reload settings/profiles             |
+| **`b`** | Clear all stored BLE bonding keys and restart advertising           |
 
 ---
 
@@ -298,18 +314,18 @@ Windows UTF-8 BOM and `\r\n` CRLF endings are handled automatically.
 
 ## 11. Troubleshooting
 
-| Issue | Fix |
-| --- | --- |
-| **`fatal error: BLEDevice.h: No such file or directory`** | Downgrade **Boards Manager → `esp32` by Espressif Systems** from `4.0.0` to **`2.0.17`**, and select **ESP32 Dev Module**. |
-| **SD card not detected / `CMD0=0x01` but `begin=0`** | Convert the card to **MBR + FAT32** using the `diskpart` commands in Section 5. Verify `SD_CS → TX2 (17)`, `MOSI → 23`, `MISO → 19`, `SCK → 18`, and power TFT `VCC` from `VIN (5V)`. |
-| **Touch inverted or shifted** | Send **`c`** in Serial Monitor (`115200`) and tap all 4 crosshairs. Calibration saves permanently to ESP32 NVS flash. |
-| **Windows connects/disconnects in a loop** | Re-upload with the `ESP_LE_AUTH_BOND` fix, tap **`Clear Bonds`**, remove old hidden entries in **Device Manager**, and turn off Bluetooth on nearby paired phones before pairing **`KISS`**. |
-| **Script says `Script blocked/invalid`** | Check the toast message or Serial Monitor `[SCR]` line for the exact reason (blocked pattern, empty script, or unknown key name). |
-| **Screen goes black or flickers** | Check TFT `VCC` (`VIN`/`5V`), `GND`, and backlight (`D32` or tie `LED` directly to `3.3V`). |
-| **Sketch too large to upload** | Set **Tools → Partition Scheme → `Huge APP (3MB No OTA/1MB SPIFFS)`**. |
+| Issue                                                     | Fix                                                                                                                                                                                          |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`fatal error: BLEDevice.h: No such file or directory`** | Downgrade **Boards Manager → `esp32` by Espressif Systems** from `4.0.0` to **`2.0.17`**, and select **ESP32 Dev Module**.                                                                   |
+| **SD card not detected / `CMD0=0x01` but `begin=0`**      | Convert the card to **MBR + FAT32** using the `diskpart` commands in Section 5. Verify `SD_CS → TX2 (17)`, `MOSI → 23`, `MISO → 19`, `SCK → 18`, and power TFT `VCC` from `VIN (5V)`.        |
+| **Touch inverted or shifted**                             | Send **`c`** in Serial Monitor (`115200`) and tap all 4 crosshairs. Calibration saves permanently to ESP32 NVS flash.                                                                        |
+| **Windows connects/disconnects in a loop**                | Re-upload with the `ESP_LE_AUTH_BOND` fix, tap **`Clear Bonds`**, remove old hidden entries in **Device Manager**, and turn off Bluetooth on nearby paired phones before pairing **`KISS`**. |
+| **Script says `Script blocked/invalid`**                  | Check the toast message or Serial Monitor `[SCR]` line for the exact reason (blocked pattern, empty script, or unknown key name).                                                            |
+| **Screen goes black or flickers**                         | Check TFT `VCC` (`VIN`/`5V`), `GND`, and backlight (`D32` or tie `LED` directly to `3.3V`).                                                                                                  |
+| **Sketch too large to upload**                            | Set **Tools → Partition Scheme → `Huge APP (3MB No OTA/1MB SPIFFS)`**.                                                                                                                       |
 
 ---
 
 ## 12. License
 
-Released under the **[MIT License](LICENSE)** — Copyright (c) 2026 **matrixboy**.
+Released under the **[MIT License](LICENSE)** — Copyright (c) 2026 **matrixxboy**.

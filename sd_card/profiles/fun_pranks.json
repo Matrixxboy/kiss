@@ -28,7 +28,7 @@
         { "type": "text", "value": "Boo! I am inside your keyboard..." },
         { "type": "return" },
         { "type": "delay", "delayMs": 500 },
-        { "type": "text", "value": "Just kidding! - matrixboy" },
+        { "type": "text", "value": "Just kidding! - matrixxboy" },
         { "type": "return" }
       ]
     },
@@ -87,7 +87,7 @@
         { "type": "return" },
         { "type": "text", "value": " \\  ___  / " },
         { "type": "return" },
-        { "type": "text", "value": "  '|||||'  matrixboy" },
+        { "type": "text", "value": "  '|||||'  matrixxboy" },
         { "type": "return" }
       ]
     }

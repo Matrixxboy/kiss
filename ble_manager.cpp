@@ -10,7 +10,7 @@ BLEManager::BLEManager()
     _active(false) {
   strncpy(_deviceName, "KISS", sizeof(_deviceName) - 1);
   _deviceName[sizeof(_deviceName) - 1] = '\0';
-  strncpy(_manufacturer, "matrixboy", sizeof(_manufacturer) - 1);
+  strncpy(_manufacturer, "matrixxboy", sizeof(_manufacturer) - 1);
   _manufacturer[sizeof(_manufacturer) - 1] = '\0';
 }
 

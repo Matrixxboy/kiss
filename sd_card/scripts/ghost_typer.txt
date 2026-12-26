@@ -5,5 +5,5 @@ DELAY 700
 STRING I see you looking at the screen...
 ENTER
 DELAY 900
-STRING Relax! It's just KISS by matrixboy :)
+STRING Relax! It's just KISS by matrixxboy :)
 ENTER

@@ -13,7 +13,7 @@ void SettingsManager::loadDefaults() {
   strncpy(_settings.deviceName, "KISS", sizeof(_settings.deviceName) - 1);
   _settings.deviceName[sizeof(_settings.deviceName) - 1] = '\0';
 
-  strncpy(_settings.manufacturer, "matrixboy", sizeof(_settings.manufacturer) - 1);
+  strncpy(_settings.manufacturer, "matrixxboy", sizeof(_settings.manufacturer) - 1);
   _settings.manufacturer[sizeof(_settings.manufacturer) - 1] = '\0';
 
   strncpy(_settings.activeProfile, DEFAULT_PROFILE_PATH, sizeof(_settings.activeProfile) - 1);

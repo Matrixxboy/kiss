@@ -51,7 +51,7 @@ void setup() {
   // Initialize shared SPI bus
   SPI.begin(SPI_SCK_PIN, SPI_MISO_PIN, SPI_MOSI_PIN);
 
-  // 1. Initialize display first and show matrixboy purple boot loading screen
+  // 1. Initialize display first and show matrixxboy purple boot loading screen
   settingsManager.loadDefaults();
   settingsManager.loadTouchCalFromFlash();
   displayManager.begin();

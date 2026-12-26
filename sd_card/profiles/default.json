@@ -10,19 +10,19 @@
       "enabled": true,
       "sensitive": false,
       "steps": [
-        { "type": "text", "value": "Hello from KISS by matrixboy!" },
+        { "type": "text", "value": "Hello from KISS by matrixxboy!" },
         { "type": "return" }
       ]
     },
     {
-      "id": "matrixboy_sig",
-      "name": "matrixboy Tag",
+      "id": "matrixxboy_sig",
+      "name": "matrixxboy Tag",
       "description": "Types your signature banner",
       "category": "Text",
       "enabled": true,
       "sensitive": false,
       "steps": [
-        { "type": "text", "value": "[ KISS v1.0.0 | made by matrixboy ]" },
+        { "type": "text", "value": "[ KISS v1.0.0 | made by matrixxboy ]" },
         { "type": "return" }
       ]
     },
@@ -33,9 +33,7 @@
       "category": "Media",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "PLAY_PAUSE" }
-      ]
+      "steps": [{ "type": "media", "value": "PLAY_PAUSE" }]
     },
     {
       "id": "next_track",
@@ -44,9 +42,7 @@
       "category": "Media",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "NEXT" }
-      ]
+      "steps": [{ "type": "media", "value": "NEXT" }]
     },
     {
       "id": "prev_track",
@@ -55,9 +51,7 @@
       "category": "Media",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "PREV" }
-      ]
+      "steps": [{ "type": "media", "value": "PREV" }]
     },
     {
       "id": "vol_up",
@@ -66,9 +60,7 @@
       "category": "Media",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "VOL_UP" }
-      ]
+      "steps": [{ "type": "media", "value": "VOL_UP" }]
     },
     {
       "id": "vol_down",
@@ -77,9 +69,7 @@
       "category": "Media",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "VOL_DOWN" }
-      ]
+      "steps": [{ "type": "media", "value": "VOL_DOWN" }]
     },
     {
       "id": "mute_toggle",
@@ -88,9 +78,7 @@
       "category": "Media",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "MUTE" }
-      ]
+      "steps": [{ "type": "media", "value": "MUTE" }]
     },
     {
       "id": "copy_sel",
@@ -99,9 +87,7 @@
       "category": "Shortcut",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "combo", "mods": "CTRL", "value": "c" }
-      ]
+      "steps": [{ "type": "combo", "mods": "CTRL", "value": "c" }]
     },
     {
       "id": "paste_sel",
@@ -110,9 +96,7 @@
       "category": "Shortcut",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "combo", "mods": "CTRL", "value": "v" }
-      ]
+      "steps": [{ "type": "combo", "mods": "CTRL", "value": "v" }]
     },
     {
       "id": "select_all",
@@ -121,9 +105,7 @@
       "category": "Shortcut",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "combo", "mods": "CTRL", "value": "a" }
-      ]
+      "steps": [{ "type": "combo", "mods": "CTRL", "value": "a" }]
     },
     {
       "id": "undo_act",
@@ -132,9 +114,7 @@
       "category": "Shortcut",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "combo", "mods": "CTRL", "value": "z" }
-      ]
+      "steps": [{ "type": "combo", "mods": "CTRL", "value": "z" }]
     },
     {
       "id": "open_calc",
@@ -143,9 +123,7 @@
       "category": "System",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "media", "value": "CALC" }
-      ]
+      "steps": [{ "type": "media", "value": "CALC" }]
     },
     {
       "id": "screenshot",
@@ -154,9 +132,7 @@
       "category": "System",
       "enabled": true,
       "sensitive": false,
-      "steps": [
-        { "type": "combo", "mods": "GUI+SHIFT", "value": "s" }
-      ]
+      "steps": [{ "type": "combo", "mods": "GUI+SHIFT", "value": "s" }]
     },
     {
       "id": "lock_screen",
@@ -165,9 +141,7 @@
       "category": "System",
       "enabled": true,
       "sensitive": true,
-      "steps": [
-        { "type": "combo", "mods": "GUI", "value": "l" }
-      ]
+      "steps": [{ "type": "combo", "mods": "GUI", "value": "l" }]
     }
   ]
 }
