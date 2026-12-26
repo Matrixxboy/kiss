@@ -1,0 +1,7 @@
+# Sample safe script stored on SD card (/scripts/hello.txt)
+# Supported commands: STRING, ENTER, DELAY, KEY, COMBO, MEDIA
+STRING Hello from ESP32 SD Script!
+ENTER
+DELAY 200
+STRING Ready to type approved macros safely.
+ENTER

@@ -1,0 +1,8 @@
+# Playful harmless volume bounce (mutes for 1.5s then restores!)
+MEDIA MUTE
+DELAY 1500
+MEDIA MUTE
+DELAY 300
+MEDIA VOL_UP
+DELAY 200
+MEDIA VOL_DOWN

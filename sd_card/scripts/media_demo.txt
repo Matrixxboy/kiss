@@ -1,0 +1,6 @@
+# Sample media & shortcut script (/scripts/media_demo.txt)
+MEDIA PLAY_PAUSE
+DELAY 500
+MEDIA VOL_UP
+DELAY 200
+MEDIA VOL_UP

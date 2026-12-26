@@ -1,0 +1,173 @@
+{
+  "profileName": "KISS Default",
+  "version": 1,
+  "commands": [
+    {
+      "id": "hello_msg",
+      "name": "Hello Greeting",
+      "description": "Types a friendly KISS greeting",
+      "category": "Text",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "Hello from KISS by matrixboy!" },
+        { "type": "return" }
+      ]
+    },
+    {
+      "id": "matrixboy_sig",
+      "name": "matrixboy Tag",
+      "description": "Types your signature banner",
+      "category": "Text",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "[ KISS v1.0.0 | made by matrixboy ]" },
+        { "type": "return" }
+      ]
+    },
+    {
+      "id": "play_pause",
+      "name": "Play / Pause",
+      "description": "Toggles media playback",
+      "category": "Media",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "PLAY_PAUSE" }
+      ]
+    },
+    {
+      "id": "next_track",
+      "name": "Next Track",
+      "description": "Skips to next song",
+      "category": "Media",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "NEXT" }
+      ]
+    },
+    {
+      "id": "prev_track",
+      "name": "Prev Track",
+      "description": "Goes to previous song",
+      "category": "Media",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "PREV" }
+      ]
+    },
+    {
+      "id": "vol_up",
+      "name": "Volume Up",
+      "description": "Increases host volume",
+      "category": "Media",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "VOL_UP" }
+      ]
+    },
+    {
+      "id": "vol_down",
+      "name": "Volume Down",
+      "description": "Decreases host volume",
+      "category": "Media",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "VOL_DOWN" }
+      ]
+    },
+    {
+      "id": "mute_toggle",
+      "name": "Mute Audio",
+      "description": "Toggles host mute state",
+      "category": "Media",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "MUTE" }
+      ]
+    },
+    {
+      "id": "copy_sel",
+      "name": "Copy (Ctrl+C)",
+      "description": "Copies current selection",
+      "category": "Shortcut",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "c" }
+      ]
+    },
+    {
+      "id": "paste_sel",
+      "name": "Paste (Ctrl+V)",
+      "description": "Pastes clipboard contents",
+      "category": "Shortcut",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "v" }
+      ]
+    },
+    {
+      "id": "select_all",
+      "name": "Select All",
+      "description": "Selects all text (Ctrl+A)",
+      "category": "Shortcut",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "a" }
+      ]
+    },
+    {
+      "id": "undo_act",
+      "name": "Undo (Ctrl+Z)",
+      "description": "Undoes last action",
+      "category": "Shortcut",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "z" }
+      ]
+    },
+    {
+      "id": "open_calc",
+      "name": "Calculator",
+      "description": "Opens system calculator",
+      "category": "System",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "CALC" }
+      ]
+    },
+    {
+      "id": "screenshot",
+      "name": "Screenshot",
+      "description": "Snipping tool (Win+Shift+S)",
+      "category": "System",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "GUI+SHIFT", "value": "s" }
+      ]
+    },
+    {
+      "id": "lock_screen",
+      "name": "Lock Screen",
+      "description": "Locks connected desktop (Win+L)",
+      "category": "System",
+      "enabled": true,
+      "sensitive": true,
+      "steps": [
+        { "type": "combo", "mods": "GUI", "value": "l" }
+      ]
+    }
+  ]
+}

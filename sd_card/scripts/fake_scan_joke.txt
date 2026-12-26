@@ -1,0 +1,15 @@
+# Harmless movie-style fake scanner joke (text only, runs no commands!)
+STRING [KISS] Scanning keyboard for snacks...
+ENTER
+DELAY 500
+STRING [####------] 40% - Detecting pizza crumbs...
+ENTER
+DELAY 600
+STRING [########--] 80% - Checking coffee levels...
+ENTER
+DELAY 600
+STRING [##########] 100% - Status: TAKE A BREAK!
+ENTER
+DELAY 300
+STRING -- matrixboy v1.0.0
+ENTER

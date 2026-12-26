@@ -1,0 +1,52 @@
+{
+  "profileName": "Work Shortcuts",
+  "version": 1,
+  "commands": [
+    {
+      "id": "email_sig",
+      "name": "Email Sign-Off",
+      "description": "Types a polite email closing",
+      "category": "Work",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "Best regards," },
+        { "type": "return" },
+        { "type": "text", "value": "Your Name" }
+      ]
+    },
+    {
+      "id": "save_file",
+      "name": "Save (Ctrl+S)",
+      "description": "Saves the active document",
+      "category": "Shortcut",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "s" }
+      ]
+    },
+    {
+      "id": "undo_act",
+      "name": "Undo (Ctrl+Z)",
+      "description": "Undoes the last action",
+      "category": "Shortcut",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "z" }
+      ]
+    },
+    {
+      "id": "new_tab",
+      "name": "New Browser Tab",
+      "description": "Opens a new tab (Ctrl+T)",
+      "category": "Work",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "combo", "mods": "CTRL", "value": "t" }
+      ]
+    }
+  ]
+}

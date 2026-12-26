@@ -1,0 +1,23 @@
+{
+  "deviceName": "ESP32-HID-Ctrl",
+  "manufacturer": "Espressif",
+  "activeProfile": "/profiles/default.json",
+  "typingDelayMs": 25,
+  "stepTimeoutMs": 10000,
+  "commandTimeoutMs": 30000,
+  "brightness": 220,
+  "rotation": 0,
+  "screenTimeoutSec": 0,
+  "requireConfirmAll": true,
+  "autoReconnect": true,
+  "enableHistoryLog": true,
+  "touchCal": {
+    "minX": 330,
+    "maxX": 3786,
+    "minY": 295,
+    "maxY": 3926,
+    "swapXY": true,
+    "invertX": false,
+    "invertY": true
+  }
+}

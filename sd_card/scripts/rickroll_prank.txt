@@ -1,0 +1,15 @@
+# Harmless Rickroll lyric prank — open Notepad or a chat box first!
+STRING We're no strangers to love...
+ENTER
+DELAY 400
+STRING You know the rules and so do I!
+ENTER
+DELAY 400
+STRING Never gonna give you up,
+ENTER
+DELAY 300
+STRING Never gonna let you down!
+ENTER
+DELAY 400
+STRING -- You just got KISS'd by matrixboy :)
+ENTER

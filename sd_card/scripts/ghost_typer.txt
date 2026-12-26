@@ -1,0 +1,9 @@
+# Harmless spooky ghost-typer prank
+STRING Wait... who is typing this?!
+ENTER
+DELAY 700
+STRING I see you looking at the screen...
+ENTER
+DELAY 900
+STRING Relax! It's just KISS by matrixboy :)
+ENTER

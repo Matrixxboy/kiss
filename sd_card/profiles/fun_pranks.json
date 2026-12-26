@@ -1,0 +1,95 @@
+{
+  "profileName": "Fun & Pranks",
+  "version": 1,
+  "commands": [
+    {
+      "id": "rickroll_msg",
+      "name": "Rickroll Note",
+      "description": "Harmless lyric prank in editor",
+      "category": "Fun",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "Never gonna give you up..." },
+        { "type": "return" },
+        { "type": "delay", "delayMs": 300 },
+        { "type": "text", "value": "Never gonna let you down!" },
+        { "type": "return" }
+      ]
+    },
+    {
+      "id": "ghost_msg",
+      "name": "Ghost Message",
+      "description": "Types a spooky joke message",
+      "category": "Fun",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "Boo! I am inside your keyboard..." },
+        { "type": "return" },
+        { "type": "delay", "delayMs": 500 },
+        { "type": "text", "value": "Just kidding! - matrixboy" },
+        { "type": "return" }
+      ]
+    },
+    {
+      "id": "coffee_break",
+      "name": "Coffee Break",
+      "description": "Types a playful BRB note",
+      "category": "Fun",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "ERROR 404: Coffee not found. BRB!" },
+        { "type": "return" }
+      ]
+    },
+    {
+      "id": "troll_mute",
+      "name": "Surprise Mute",
+      "description": "Playful mute toggle prank",
+      "category": "Fun",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "media", "value": "MUTE" },
+        { "type": "delay", "delayMs": 1500 },
+        { "type": "media", "value": "MUTE" }
+      ]
+    },
+    {
+      "id": "dramatic_dots",
+      "name": "Suspense Typing",
+      "description": "Types dramatic loading dots",
+      "category": "Fun",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "Downloading more RAM..." },
+        { "type": "delay", "delayMs": 700 },
+        { "type": "text", "value": " 99%..." },
+        { "type": "delay", "delayMs": 700 },
+        { "type": "text", "value": " JK!" },
+        { "type": "return" }
+      ]
+    },
+    {
+      "id": "skull_art",
+      "name": "Mini Skull Art",
+      "description": "Types a tiny ASCII skull",
+      "category": "Fun",
+      "enabled": true,
+      "sensitive": false,
+      "steps": [
+        { "type": "text", "value": "  .-\"\"\"-.  " },
+        { "type": "return" },
+        { "type": "text", "value": " / X   X \\ " },
+        { "type": "return" },
+        { "type": "text", "value": " \\  ___  / " },
+        { "type": "return" },
+        { "type": "text", "value": "  '|||||'  matrixboy" },
+        { "type": "return" }
+      ]
+    }
+  ]
+}
