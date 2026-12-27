@@ -90,7 +90,7 @@ On the **TPM408-2.8**, the 4 SD header pins are **separate** from the main TFT p
 
 | File                      | Responsibility                                                                                              |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `HID.ino`                 | Main sketch entry point; boots loading screen, initializes all modules, runs non-blocking `loop()`          |
+| `kiss.ino`                | Main sketch entry point; boots loading screen, initializes all modules, runs non-blocking `loop()`          |
 | `config.h`                | Branding (`KISS`, `matrixxboy`, `v1.0.0`), pinout, purple RGB565 palette, limits, shared types              |
 | `logo.h`                  | `PROGMEM` 20×18 creepy pixel-art skull bitmask and animated waving flag renderer                            |
 | `display_manager.h/.cpp`  | 240×320 UI, boot screen, navigation, compact script editor w/ blinking cursor, keyboard, modals             |
@@ -140,7 +140,7 @@ Built-in ESP32 libraries (`SD`, `SPI`, `Preferences`, `BLE`) are included with t
 
 ### 4. Sketch Folder Name
 
-Ensure the folder name matches the main `.ino` file (`HID/HID.ino`), then click **Upload**.
+Ensure the folder name matches the main `.ino` file (`kiss/kiss.ino`), then click **Upload**.
 
 ---
 
@@ -280,6 +280,8 @@ STRING Hello world!        # Types text (alias: TYPE)
 STRINGLN Hello + Enter     # Types text and presses Enter
 ENTER                      # Presses Enter (alias: RETURN)
 DELAY 300                  # Non-blocking pause (0–10000 ms)
+DEFAULT_DELAY 100          # Optional default pause after each step (0–2000 ms)
+REPEAT 2                   # Repeat previous step N times (capped at MAX_STEPS_PER_CMD)
 KEY TAB                    # Single key (ESC, TAB, UP, DOWN, LEFT, RIGHT, F1-F12...)
 COMBO CTRL+SHIFT s         # Modifier combo (CTRL, SHIFT, ALT, GUI + key)
 GUI l                      # Direct DuckyScript-style combo (GUI, CTRL, ALT, SHIFT)
@@ -292,12 +294,20 @@ Windows UTF-8 BOM and `\r\n` CRLF endings are handled automatically.
 
 ## 9. Serial Monitor Shortcuts (`115200` baud)
 
-| Key     | Action                                                              |
-| ------- | ------------------------------------------------------------------- |
-| **`c`** | Launch 4-point touchscreen calibration wizard immediately           |
-| **`t`** | Print raw XPT2046 touch diagnostic (`touched`, `rawX`, `rawY`, `z`) |
-| **`s`** | Retry mounting the SD card and reload settings/profiles             |
-| **`b`** | Clear all stored BLE bonding keys and restart advertising           |
+| Key / Command     | Action                                                              |
+| ----------------- | ------------------------------------------------------------------- |
+| **`c`**           | Launch 4-point touchscreen calibration wizard immediately           |
+| **`t`**           | Print raw XPT2046 touch diagnostic (`touched`, `rawX`, `rawY`, `z`) |
+| **`s`**           | Retry mounting the SD card and reload settings/profiles             |
+| **`b`**           | Clear all stored BLE bonding keys and restart advertising           |
+| **`status`**      | Print BLE, SD, profile, command count, heap, and uptime             |
+| **`heap`**        | Print free and minimum free ESP32 heap memory                       |
+| **`list`**        | List all commands in the active profile                             |
+| **`log`**         | Print the last 12 entries from `/logs/history.log`                  |
+| **`clearlog`**    | Delete `/logs/history.log` and `/logs/history.bak`                  |
+| **`profile <p>`** | Switch active JSON profile (e.g. `profile /profiles/work.json`)     |
+| **`reboot`**      | Restart the ESP32 cleanly                                           |
+| **`help`**        | List available serial commands                                      |
 
 ---
 

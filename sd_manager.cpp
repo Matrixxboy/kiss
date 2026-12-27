@@ -331,16 +331,54 @@ bool SDManager::writeStringToFile(const char* path, const String& content) {
   }
 
   deselectOtherSpi();
-  // Write atomically via temp file where possible
-  File f = SD.open(path, FILE_WRITE);
+  // Write atomically via a temporary file so power loss mid-write won't corrupt the target
+  String tmpPath = String(path) + ".tmp";
+  if (SD.exists(tmpPath.c_str())) {
+    SD.remove(tmpPath.c_str());
+  }
+
+  File f = SD.open(tmpPath.c_str(), FILE_WRITE);
   if (!f) {
-    setError("Write failed");
-    return false;
+    // Fallback to direct write if temp filename exceeds FAT limits
+    f = SD.open(path, FILE_WRITE);
+    if (!f) {
+      setError("Write failed");
+      return false;
+    }
+    size_t written = f.print(content);
+    f.flush();
+    f.close();
+    digitalWrite(_csPin, HIGH);
+    SPI.beginTransaction(SPISettings(400000, MSBFIRST, SPI_MODE0));
+    SPI.transfer(0xFF);
+    SPI.endTransaction();
+    delay(10);
+    if (written != content.length()) {
+      setError("Incomplete write");
+      return false;
+    }
+    _lastError[0] = '\0';
+    return true;
   }
 
   size_t written = f.print(content);
   f.flush();
   f.close();
+
+  bool ok = (written == content.length());
+  if (ok) {
+    if (SD.exists(path)) {
+      SD.remove(path);
+    }
+    if (!SD.rename(tmpPath.c_str(), path)) {
+      setError("Atomic rename failed");
+      ok = false;
+    }
+  } else {
+    SD.remove(tmpPath.c_str());
+    setError("Incomplete write");
+  }
+
   // Explicitly release SD CS and clock MISO high so XPT2046 touch stays responsive
   digitalWrite(_csPin, HIGH);
   SPI.beginTransaction(SPISettings(400000, MSBFIRST, SPI_MODE0));
@@ -348,8 +386,7 @@ bool SDManager::writeStringToFile(const char* path, const String& content) {
   SPI.endTransaction();
   delay(10);
 
-  if (written != content.length()) {
-    setError("Incomplete write");
+  if (!ok) {
     return false;
   }
   _lastError[0] = '\0';
@@ -360,11 +397,90 @@ bool SDManager::appendLog(const char* line) {
   if (!_mounted || !line) return false;
   ensureDir(DIR_LOGS);
   deselectOtherSpi();
+
+  // Rotate log when it exceeds MAX_LOG_FILE_SZ
+  if (SD.exists(LOG_FILE_PATH)) {
+    File check = SD.open(LOG_FILE_PATH, FILE_READ);
+    if (check) {
+      size_t sz = check.size();
+      check.close();
+      if (sz >= MAX_LOG_FILE_SZ) {
+        if (SD.exists(LOG_BAK_PATH)) SD.remove(LOG_BAK_PATH);
+        SD.rename(LOG_FILE_PATH, LOG_BAK_PATH);
+      }
+    }
+  }
+
   File f = SD.open(LOG_FILE_PATH, FILE_APPEND);
   if (!f) return false;
   f.println(line);
   f.close();
+  digitalWrite(_csPin, HIGH);
+  SPI.beginTransaction(SPISettings(400000, MSBFIRST, SPI_MODE0));
+  SPI.transfer(0xFF);
+  SPI.endTransaction();
   return true;
+}
+
+bool SDManager::clearLog() {
+  if (!_mounted) return false;
+  deselectOtherSpi();
+  bool ok = true;
+  if (SD.exists(LOG_FILE_PATH)) ok &= SD.remove(LOG_FILE_PATH);
+  if (SD.exists(LOG_BAK_PATH))  ok &= SD.remove(LOG_BAK_PATH);
+  return ok;
+}
+
+int SDManager::readLogTail(String* outLines, int maxLines) {
+  if (!_mounted || !outLines || maxLines <= 0) return 0;
+  deselectOtherSpi();
+  File f = SD.open(LOG_FILE_PATH, FILE_READ);
+  if (!f) return 0;
+
+  // Read at most the last 2 KB to keep RAM usage small on ESP32
+  size_t sz = f.size();
+  const size_t window = 2048;
+  if (sz > window) {
+    f.seek(sz - window);
+    // Discard partial first line
+    while (f.available()) {
+      if (f.read() == '\n') break;
+    }
+  }
+
+  int count = 0;
+  String cur;
+  while (f.available()) {
+    char c = (char)f.read();
+    if (c == '\r') continue;
+    if (c == '\n') {
+      if (cur.length() > 0) {
+        if (count < maxLines) {
+          outLines[count++] = cur;
+        } else {
+          for (int i = 0; i < maxLines - 1; i++) outLines[i] = outLines[i + 1];
+          outLines[maxLines - 1] = cur;
+        }
+        cur = "";
+      }
+    } else if (cur.length() < 96) {
+      cur += c;
+    }
+  }
+  if (cur.length() > 0) {
+    if (count < maxLines) {
+      outLines[count++] = cur;
+    } else {
+      for (int i = 0; i < maxLines - 1; i++) outLines[i] = outLines[i + 1];
+      outLines[maxLines - 1] = cur;
+    }
+  }
+  f.close();
+  digitalWrite(_csPin, HIGH);
+  SPI.beginTransaction(SPISettings(400000, MSBFIRST, SPI_MODE0));
+  SPI.transfer(0xFF);
+  SPI.endTransaction();
+  return count;
 }
 
 bool SDManager::deleteFile(const char* path) {

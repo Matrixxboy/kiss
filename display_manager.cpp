@@ -964,7 +964,7 @@ void DisplayManager::renderSettings() {
 
     drawCard(8, y, 224, 28, CLR_SURFACE, CLR_WARNING);
     drawClippedText(16, y + 10, "Confirm Macros: ALWAYS ON", 30, CLR_WARNING, 1);
-  } else {
+  } else if (_settingsPage == 2) {
     // Page 3: About / Info Page
     drawCard(8, 32, 224, 52, CLR_SURFACE, CLR_PRIMARY);
     _tft.setTextSize(2);
@@ -1012,18 +1012,44 @@ void DisplayManager::renderSettings() {
     snprintf(line, sizeof(line), "%lum %lus", (unsigned long)(up / 60UL), (unsigned long)(up % 60UL));
     drawClippedText(16, iy, "Uptime:", 10, CLR_TEXT_MUTED, 1);
     drawClippedText(88, iy, line, 18, CLR_TEXT, 1);
+  } else {
+    // Page 4/4: On-device Execution History Log viewer
+    drawCard(8, 32, 224, 174, CLR_SURFACE, CLR_BORDER);
+    drawClippedText(16, 40, "HISTORY LOG (latest)", 24, CLR_ACCENT, 1);
+    if (!_sd.isMounted()) {
+      drawClippedText(16, 66, "SD card not mounted", 26, CLR_WARNING, 1);
+    } else {
+      String lines[10];
+      int n = _sd.readLogTail(lines, 10);
+      if (n <= 0) {
+        drawClippedText(16, 66, "No log entries yet.", 26, CLR_TEXT_DIM, 1);
+      } else {
+        int16_t ly = 56;
+        for (int i = 0; i < n; i++) {
+          uint16_t lc = CLR_TEXT_MUTED;
+          if (lines[i].indexOf(": OK") >= 0) lc = CLR_SUCCESS;
+          else if (lines[i].indexOf(": CANCEL") >= 0) lc = CLR_WARNING;
+          else if (lines[i].indexOf(": FAIL") >= 0 || lines[i].indexOf(": TIMEOUT") >= 0) lc = CLR_DANGER;
+          drawClippedText(14, ly, lines[i].c_str(), 35, lc, 1);
+          ly += 14;
+        }
+      }
+    }
+    drawButton(8, 212, 108, 26, "Refresh Log", CLR_SURFACE_ALT, CLR_PRIMARY, CLR_TEXT, 1);
+    drawButton(124, 212, 108, 26, "Clear Log", 0x4801, CLR_DANGER, CLR_TEXT, 1);
   }
 
-  // Footer navigation across 3 settings pages: [< Prev] [Pg X/3] [Next >]
+  // Footer navigation across 4 settings pages: [< Prev] [Pg X/4] [Next >]
   char pgLbl[16];
-  if (_settingsPage == 2) strncpy(pgLbl, "Info 3/3", sizeof(pgLbl));
-  else snprintf(pgLbl, sizeof(pgLbl), "Pg %d/3", _settingsPage + 1);
+  if (_settingsPage == 2) strncpy(pgLbl, "Info 3/4", sizeof(pgLbl));
+  else if (_settingsPage == 3) strncpy(pgLbl, "Log 4/4", sizeof(pgLbl));
+  else snprintf(pgLbl, sizeof(pgLbl), "Pg %d/4", _settingsPage + 1);
 
   drawButton(8, 246, 68, 26, _settingsPage == 0 ? "Save" : "< Prev",
              (_settingsPage == 0 && _settings.isDirty()) ? CLR_PRIMARY : CLR_SURFACE,
              (_settingsPage == 0 && _settings.isDirty()) ? CLR_ACCENT : CLR_BORDER, CLR_TEXT, 1);
   drawClippedText(96, 255, pgLbl, 12, CLR_TEXT_MUTED, 1);
-  drawButton(164, 246, 68, 26, _settingsPage < 2 ? "Next >" : "Home",
+  drawButton(164, 246, 68, 26, _settingsPage < 3 ? "Next >" : "Home",
              CLR_SURFACE, CLR_PRIMARY, CLR_TEXT, 1);
 }
 
@@ -1832,9 +1858,26 @@ void DisplayManager::touchSettings(const TouchEvent& ev) {
       _needsRedraw = true;
       return;
     }
+  } else if (_settingsPage == 3) {
+    // Refresh Log
+    if (TouchManager::hitRect(ev.x, ev.y, 8, 212, 108, 26)) {
+      _needsRedraw = true;
+      showToast("Log refreshed", TOAST_INFO, 1200);
+      return;
+    }
+    // Clear Log
+    if (TouchManager::hitRect(ev.x, ev.y, 124, 212, 108, 26)) {
+      if (_sd.clearLog()) {
+        showToast("History log cleared", TOAST_WARN);
+      } else {
+        showToast("SD unavailable", TOAST_ERR);
+      }
+      _needsRedraw = true;
+      return;
+    }
   }
 
-  // Footer paging: Left = Save (pg 0) or < Prev (pg 1..2), Right = Next > (pg 0..1) or Home (pg 2)
+  // Footer paging: Left = Save (pg 0) or < Prev (pg 1..3), Right = Next > (pg 0..2) or Home (pg 3)
   if (TouchManager::hitRect(ev.x, ev.y, 8, 246, 68, 26)) {
     if (_settingsPage == 0) {
       if (_settings.save()) {
@@ -1849,7 +1892,7 @@ void DisplayManager::touchSettings(const TouchEvent& ev) {
     return;
   }
   if (TouchManager::hitRect(ev.x, ev.y, 164, 246, 68, 26)) {
-    if (_settingsPage < 2) {
+    if (_settingsPage < 3) {
       _settingsPage++;
       _needsRedraw = true;
     } else {

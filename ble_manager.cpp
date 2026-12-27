@@ -33,9 +33,10 @@ bool BLEManager::begin(const char* deviceName, const char* manufacturer, uint8_t
   }
 
   if (_kbd) {
-    // Do NOT delete/re-new BleKeyboard on a live Bluedroid stack — just restart advertising cleanly.
+    // Do NOT delete/re-new BleKeyboard on a live Bluedroid stack — update GAP name & restart advertising.
     strncpy(_deviceName, deviceName ? deviceName : _deviceName, sizeof(_deviceName) - 1);
     _deviceName[sizeof(_deviceName) - 1] = '\0';
+    esp_ble_gap_set_device_name(_deviceName);
     restartAdvertising();
     return true;
   }

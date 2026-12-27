@@ -27,6 +27,8 @@ public:
   bool readFileToString(const char* path, String& outContent, size_t maxBytes = MAX_PROFILE_FILE_SZ);
   bool writeStringToFile(const char* path, const String& content);
   bool appendLog(const char* line);
+  bool clearLog();
+  int readLogTail(String* outLines, int maxLines);
   bool deleteFile(const char* path);
   bool removeDir(const char* path);
   bool renamePath(const char* fromPath, const char* toPath);

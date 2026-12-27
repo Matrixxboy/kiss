@@ -105,26 +105,112 @@ void setup() {
   displayManager.requestFullRedraw();
 }
 
-void loop() {
-  // Serial shortcuts (115200 baud): 'c' = calibrate, 't' = touch diag, 's' = retry SD, 'b' = clear BLE bonds
-  if (Serial.available()) {
-    char ch = Serial.read();
-    if (ch == 'c' || ch == 'C') {
-      displayManager.navigateTo(SCR_CALIBRATE);
-    } else if (ch == 't' || ch == 'T') {
-      touchManager.printRawDiagnostic();
-    } else if (ch == 'b' || ch == 'B') {
-      bleManager.clearBonds();
+static void handleSerialCommand(String line) {
+  line.trim();
+  if (line.length() == 0) return;
+
+  // Backward-compatible single-letter shortcuts
+  if (line.equalsIgnoreCase("c")) {
+    displayManager.navigateTo(SCR_CALIBRATE);
+    return;
+  }
+  if (line.equalsIgnoreCase("t")) {
+    touchManager.printRawDiagnostic();
+    return;
+  }
+  if (line.equalsIgnoreCase("b")) {
+    bleManager.clearBonds();
+    displayManager.requestFullRedraw();
+    return;
+  }
+  if (line.equalsIgnoreCase("s")) {
+    if (sdManager.retryMount()) {
+      settingsManager.load();
+      displayManager.setBrightness(settingsManager.data().brightness);
+      touchManager.setCalibration(settingsManager.data().touchCal);
+      commandManager.loadProfile(settingsManager.data().activeProfile);
+      Serial.printf("[CMD] Loaded profile: %s (%d commands)\n",
+                    commandManager.getProfileName(), commandManager.getCount());
       displayManager.requestFullRedraw();
-    } else if (ch == 's' || ch == 'S') {
-      if (sdManager.retryMount()) {
-        settingsManager.load();
-        displayManager.setBrightness(settingsManager.data().brightness);
-        touchManager.setCalibration(settingsManager.data().touchCal);
-        commandManager.loadProfile(settingsManager.data().activeProfile);
-        Serial.printf("[CMD] Loaded profile: %s (%d commands)\n",
-                      commandManager.getProfileName(), commandManager.getCount());
-        displayManager.requestFullRedraw();
+    }
+    return;
+  }
+
+  // Extended line commands
+  if (line.equalsIgnoreCase("help")) {
+    Serial.println("Commands: c=calibrate, t=touch diag, s=remount SD, b=clear BLE bonds");
+    Serial.println("          status, heap, list, log, clearlog, profile <path>, reboot");
+  } else if (line.equalsIgnoreCase("status")) {
+    Serial.printf("[%s v%s] BLE=%s (%s) SD=%s Profile=%s Cmds=%d/%d Heap=%lu Uptime=%lus\n",
+                  FW_NAME, FW_VERSION,
+                  bleManager.getStateText(), bleManager.getDeviceName(),
+                  sdManager.isMounted() ? "OK" : "MISSING",
+                  commandManager.getProfileName(),
+                  commandManager.getEnabledCount(), commandManager.getCount(),
+                  (unsigned long)ESP.getFreeHeap(),
+                  (unsigned long)(millis() / 1000UL));
+  } else if (line.equalsIgnoreCase("heap")) {
+    Serial.printf("[HEAP] Free: %lu bytes, Min: %lu bytes\n",
+                  (unsigned long)ESP.getFreeHeap(),
+                  (unsigned long)ESP.getMinFreeHeap());
+  } else if (line.equalsIgnoreCase("list")) {
+    Serial.printf("[CMD] Profile '%s' (%s):\n",
+                  commandManager.getProfileName(), commandManager.getActiveProfilePath());
+    for (int i = 0; i < commandManager.getCount(); i++) {
+      const Command* c = commandManager.getCommand(i);
+      if (c) {
+        Serial.printf("  %2d. [%c] %-18s (%s, %u steps)\n",
+                      i, c->enabled ? 'x' : ' ', c->name, c->category, c->stepCount);
+      }
+    }
+  } else if (line.equalsIgnoreCase("log")) {
+    String tail[12];
+    int n = sdManager.readLogTail(tail, 12);
+    Serial.printf("[LOG] Showing last %d entries:\n", n);
+    for (int i = 0; i < n; i++) Serial.println("  " + tail[i]);
+  } else if (line.equalsIgnoreCase("clearlog")) {
+    Serial.println(sdManager.clearLog() ? "[LOG] Cleared" : "[LOG] Clear failed");
+  } else if (line.startsWith("profile ") || line.startsWith("PROFILE ")) {
+    String path = line.substring(8);
+    path.trim();
+    if (commandManager.loadProfile(path.c_str())) {
+      settingsManager.save();
+      Serial.printf("[CMD] Switched to %s (%d commands)\n",
+                    commandManager.getProfileName(), commandManager.getCount());
+      displayManager.requestFullRedraw();
+    } else {
+      Serial.printf("[CMD] Load failed: %s\n", commandManager.getLastLoadError());
+    }
+  } else if (line.equalsIgnoreCase("reboot")) {
+    Serial.println("[SYS] Rebooting...");
+    delay(100);
+    ESP.restart();
+  } else {
+    Serial.printf("[SYS] Unknown command '%s'. Type 'help'.\n", line.c_str());
+  }
+}
+
+void loop() {
+  // Serial shortcuts & line commands (115200 baud)
+  if (Serial.available()) {
+    static String serialBuf;
+    while (Serial.available()) {
+      char ch = (char)Serial.read();
+      if (ch == '\r') continue;
+      if (ch == '\n') {
+        handleSerialCommand(serialBuf);
+        serialBuf = "";
+      } else if (serialBuf.length() < 96) {
+        serialBuf += ch;
+      }
+    }
+    // Also handle single-char input with no trailing newline in Serial Monitor
+    if (serialBuf.length() == 1) {
+      char c = serialBuf[0];
+      if (c == 'c' || c == 'C' || c == 't' || c == 'T' ||
+          c == 'b' || c == 'B' || c == 's' || c == 'S') {
+        handleSerialCommand(serialBuf);
+        serialBuf = "";
       }
     }
   }

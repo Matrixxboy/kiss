@@ -572,6 +572,8 @@ void CommandManager::cycleCommandCategory(int index) {
 //   STRINGLN <text>           (types text then presses Enter)
 //   ENTER / RETURN
 //   DELAY <ms>                (max 10000 ms)
+//   DEFAULT_DELAY <ms>        (inserts default pause after each step, max 2000 ms)
+//   REPEAT <n>                (repeats the previous step N times, bounded by MAX_STEPS_PER_CMD)
 //   KEY <name>                (or standalone key: ESC, TAB, UP, DOWN, F1-F12...)
 //   COMBO <MODS> <key>        (e.g. COMBO CTRL+SHIFT s)
 //   GUI/CTRL/ALT/SHIFT <key>  (e.g. GUI r, CTRL c, ALT F4, CTRL-ALT DELETE)
@@ -610,6 +612,7 @@ bool CommandManager::requestScriptExecution(const char* path) {
 
   int pos = 0;
   int len = raw.length();
+  uint16_t defaultDelayMs = 0;
   while (pos < len && _scriptCommand.stepCount < MAX_STEPS_PER_CMD) {
     int nl = raw.indexOf('\n', pos);
     String line = (nl >= 0) ? raw.substring(pos, nl) : raw.substring(pos);
@@ -629,8 +632,29 @@ bool CommandManager::requestScriptExecution(const char* path) {
     cmd.toUpperCase();
     arg.trim();
 
-    if (cmd == "REM" || cmd == "DEFAULT_DELAY" || cmd == "DEFAULTDELAY") continue;
+    if (cmd == "REM") continue;
 
+    if (cmd == "DEFAULT_DELAY" || cmd == "DEFAULTDELAY") {
+      defaultDelayMs = (uint16_t)constrain(arg.toInt(), 0, 2000);
+      continue;
+    }
+
+    if (cmd == "REPEAT") {
+      if (_scriptCommand.stepCount == 0) continue;
+      int times = constrain(arg.toInt(), 1, MAX_STEPS_PER_CMD);
+      CommandStep prev = _scriptCommand.steps[_scriptCommand.stepCount - 1];
+      for (int r = 0; r < times && _scriptCommand.stepCount < MAX_STEPS_PER_CMD; r++) {
+        _scriptCommand.steps[_scriptCommand.stepCount++] = prev;
+        if (defaultDelayMs > 0 && _scriptCommand.stepCount < MAX_STEPS_PER_CMD && prev.type != STEP_DELAY) {
+          CommandStep& ds = _scriptCommand.steps[_scriptCommand.stepCount++];
+          ds.type = STEP_DELAY;
+          ds.delayMs = defaultDelayMs;
+        }
+      }
+      continue;
+    }
+
+    uint8_t stepCountBefore = _scriptCommand.stepCount;
     CommandStep& st = _scriptCommand.steps[_scriptCommand.stepCount];
     if (cmd == "STRING" || cmd == "TYPE") {
       if (arg.length() == 0) continue; // Ignore blank STRING lines safely
@@ -706,6 +730,16 @@ bool CommandManager::requestScriptExecution(const char* path) {
         finishExecution(EXEC_FAILED, "Unknown script cmd", cmd.c_str());
         return false;
       }
+    }
+
+    // Apply DEFAULT_DELAY after newly added non-delay steps when space permits
+    if (defaultDelayMs > 0 &&
+        _scriptCommand.stepCount > stepCountBefore &&
+        _scriptCommand.stepCount < MAX_STEPS_PER_CMD &&
+        _scriptCommand.steps[_scriptCommand.stepCount - 1].type != STEP_DELAY) {
+      CommandStep& ds = _scriptCommand.steps[_scriptCommand.stepCount++];
+      ds.type = STEP_DELAY;
+      ds.delayMs = defaultDelayMs;
     }
   }
 

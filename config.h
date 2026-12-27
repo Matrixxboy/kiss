@@ -68,6 +68,8 @@
 #define DEFAULT_PROFILE_PATH "/profiles/default.json"
 #define SETTINGS_PATH        "/config/settings.json"
 #define LOG_FILE_PATH        "/logs/history.log"
+#define LOG_BAK_PATH         "/logs/history.bak"
+#define MAX_LOG_FILE_SZ      65536UL
 
 // =============================================================================
 // Color Palette (RGB565 - matrixxboy Dark Purple Theme)
